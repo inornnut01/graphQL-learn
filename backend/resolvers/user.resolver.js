@@ -38,8 +38,8 @@ const userResolver = {
 
         return newUser;
       } catch (error) {
-        console.error("Error in signUp: ", err);
-        throw new Error(err.message || "Internal server error");
+        console.error("Error in signUp: ", error);
+        throw new Error(error.message || "Internal server error");
       }
     },
 
@@ -59,8 +59,8 @@ const userResolver = {
 
         return user;
       } catch (error) {
-        console.error("Error in login: ", err);
-        throw new Error(err.message || "Internal server error");
+        console.error("Error in login: ", error);
+        throw new Error(error.message || "Internal server error");
       }
     },
 
@@ -74,8 +74,8 @@ const userResolver = {
 
         return { message: "Logged out successfully" };
       } catch (error) {
-        console.error("Error in logout:", err);
-        throw new Error(err.message || "Internal server error");
+        console.error("Error in logout:", error);
+        throw new Error(error.message || "Internal server error");
       }
     },
   },
@@ -86,7 +86,7 @@ const userResolver = {
         const user = await context.getUser();
         return user;
       } catch (error) {
-        console.error("Error in authUser: ", err);
+        console.error("Error in authUser: ", error);
         throw new Error("Internal server error");
       }
     },
@@ -96,8 +96,8 @@ const userResolver = {
 
         return user;
       } catch (error) {
-        console.error("Error in user query:", err);
-        throw new Error(err.message || "Error getting user");
+        console.error("Error in user query:", error);
+        throw new Error(error.message || "Error getting user");
       }
     },
   },
